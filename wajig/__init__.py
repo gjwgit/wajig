@@ -708,15 +708,6 @@ def main():
     )
     parser_nonfree.set_defaults(func=function)
 
-    function = commands.orphans
-    parser_orphans = subparsers.add_parser(
-        "orphans",
-        parents=[parser_teach],
-        aliases="orphaned listorphaned listorphans".split(),
-        description=function.__doc__,
-    )
-    parser_orphans.set_defaults(func=function)
-
     # PASSWORD
 
     function = commands.password
@@ -751,15 +742,6 @@ def main():
     )
     parser_purge.add_argument("packages", nargs="+")
     parser_purge.set_defaults(func=function)
-
-    function = commands.purgeorphans
-    parser_purgeorphans = subparsers.add_parser(
-        "purgeorphans",
-        aliases=["purge-orphans"],
-        parents=[parser_yesno, parser_teach],
-        description=function.__doc__,
-    )
-    parser_purgeorphans.set_defaults(func=function)
 
     function = commands.purgeremoved
     parser_purgeremoved = subparsers.add_parser(
@@ -856,15 +838,6 @@ def main():
     )
     parser_remove.add_argument("packages", nargs="+")
     parser_remove.set_defaults(func=function)
-
-    function = commands.removeorphans
-    parser_removeorphans = subparsers.add_parser(
-        "removeorphans",
-        aliases=["remove-orphans"],
-        parents=[parser_yesno],
-        description=function.__doc__,
-    )
-    parser_removeorphans.set_defaults(func=function)
 
     function = commands.repackage
     parser_repackage = subparsers.add_parser(

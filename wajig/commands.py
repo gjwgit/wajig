@@ -838,12 +838,6 @@ def nonfree(args):
     perform.execute("vrms", teach=args.teach, noop=args.noop)
 
 
-def orphans(args):
-    """List libraries not required by any installed package """
-    util.requires_package("deborphan")
-    perform.execute("deborphan", teach=args.teach, noop=args.noop)
-
-
 # PASSWORD
 
 def password(args):
@@ -883,20 +877,6 @@ def purge(args):
     command = command.format(args.yes, args.noauth)
     command = command + " ".join(packages)
     perform.execute(command, root=True, log=True, teach=args.teach, noop=args.noop)
-
-
-def purgeorphans(args):
-    """Purge orphaned libraries (not required by installed packages)"""
-    # Deborphans does not require root, but dpkg does,
-    # so build up the orphans list first, then pass that to dpkg.
-    util.requires_package("deborphan")
-    packages = ""
-    for package in perform.execute("deborphan", pipe=True):
-        packages += " " + package.strip()
-    if packages:
-        command = "/usr/bin/apt-get --auto-remove purge {} {}"
-        command = command.format(args.yes, packages)
-        perform.execute(command, root=True, log=True, teach=args.teach, noop=args.noop)
 
 
 def purgeremoved(args):
@@ -1021,18 +1001,6 @@ def remove(args):
     command = "/usr/bin/apt {} {} --auto-remove remove " + " ".join(packages)
     command = command.format(args.yes, args.noauth)
     perform.execute(command, root=True, log=True, teach=args.teach, noop=args.noop)
-
-
-def removeorphans(args):
-    """Remove orphaned libraries"""
-    util.requires_package("deborphan")
-    packages = ""
-    for package in perform.execute("deborphan", pipe=True):
-        packages += " " + package.strip()
-    if packages:
-        command = "/usr/bin/apt-get --auto-remove remove {} {}"
-        command = command.format(args.yes, packages)
-        perform.execute(command, root=True, log=True, teach=args.teach, noop=args.noop)
 
 
 def repackage(args):
