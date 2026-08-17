@@ -182,7 +182,6 @@ $ wajig restart apache       (restart the apache daemon)
 $ wajig listfiles less       (list the files supplied by the "less" pkg)
 $ wajig whichpkg stdio.h     (what package supplies this header file)
 $ wajig whatis rats          (one line description of the package "rats")
-$ wajig orphans              (list libraries not required by other pkgs)
 ```
 
 For a complete list of available commands:

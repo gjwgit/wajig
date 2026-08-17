@@ -45,9 +45,9 @@ builddeps|changelog|clean|commands|contents|dailyupgrade|dependents|describe|des
 distupgrade|download|editsources|extract|fixconfigure|fixinstall|fixmissing|force|hold|\
 info|init|install|installsuggested|integrity|large|lastupdate|listall|listalternatives|listcache|\
 listdaemons|listfiles|listhold|listinstalled|listlog|listnames|listpackages|listscripts|listsection|\
-listsections|liststatus|localupgrade|madison|move|new|newdetail|news|nonfree|orphans|passwords|policy|\
-purge|purgeorphans|purgeremoved|rbuilddeps|readme|reboot|recdownload|recommended|reconfigure|\
-reinstall|reload|remove|removeorphans|repackage|reportbug|repos|restart|rmrepo|rpm2deb|\
+listsections|liststatus|localupgrade|madison|move|new|newdetail|news|nonfree|passwords|policy|\
+purge|purgeremoved|rbuilddeps|readme|reboot|recdownload|recommended|reconfigure|\
+reinstall|reload|remove|repackage|reportbug|repos|restart|rmrepo|rpm2deb|\
 rpminstall|safeupgrade|safe-upgrade|search|\
 searchapt|show|sizes|snapshot|source|start|status|stop|sysinfo|tasksel|todo|toupgrade|\
 tutorial|unhold|unofficial|update|updatealternatives|updatepciids|updateusbids|upgrade|upgradesecurity|\
@@ -127,11 +127,11 @@ verify|version|versions|whichpackage) ]];
 		  listinstalled listlog listnames listpackages
 		  listscripts listsection listsections liststatus
 		  localupgrade madison move new newdetail news
-		  newupgrades new-upgrades nonfree orphans passwords
-		  policy purge purgeorphans purge-orphans purgeremoved
+		  newupgrades new-upgrades nonfree passwords
+		  policy purge purgeremoved
 		  purge-removed rbuilddeps readme reboot recdownload
 		  recommended reconfigure reinstall reload remove
-		  removeorphans repackage reportbug repos restart
+		  repackage reportbug repos restart
 		  rmrepo rpm2deb rpminstall safeupgrade safe-upgrade
 		  search searchapt show sizes snapshot source start
 		  status stop sysinfo tasksel todo toupgrade
